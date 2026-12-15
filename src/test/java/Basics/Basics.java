@@ -11,12 +11,12 @@ import io.restassured.path.json.JsonPath;
 
 public class Basics {
 
-	// add place
+    // add place
     public static void main(String[] args) {
 
         RestAssured.baseURI = "https://rahulshettyacademy.com";
 
-       System.out.println("======== API call to add the address==========");
+        System.out.println("\n======== POST: Add Place API ========\n");
        String response =
         given()
             .log().all()
@@ -44,23 +44,23 @@ public class Basics {
        System.out.println(placeid);
 
        //update place
-       System.out.println("======== API call to triger the update api ========");
+       System.out.println("\n======== PUT: Update Place API ========\n");
        given()
        .log().all()
        .queryParam("key", "qaclick123")
        .header("Content-Type", "application/json")
        .body("{\n"
-               + "\"place_id\":\""+placeid+"\",\n"
-               + "\"address\":\"123 Example Street, Test City\",\n"
-               + "\"key\":\"qaclick123\"\n"
-               + "}")
+            + "\"place_id\":\""+placeid+"\",\n"
+            + "\"address\":\"123 Example Street, Test City\",\n"
+            + "\"key\":\"qaclick123\"\n"
+            + "}")
 
        .when().put("maps/api/place/update/json")
 
        .then().assertThat().log().all().statusCode(200).body("msg", equalTo("Address successfully updated"));
 
        //GeT place
-       System.out.println("======== Api call to get the updated place========");
+       System.out.println("\n======== GET: Verify Place Details ========\n");
        given()
        .log().all()
        .queryParam("key", "qaclick123")
@@ -71,7 +71,7 @@ public class Basics {
 
        .then().assertThat().log().all().statusCode(200);
 
-       System.out.println("===== delete api call ======");
+       System.out.println("\n======== DELETE: Delete Place API ========\n");
     }
 
 
